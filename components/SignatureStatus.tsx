@@ -15,7 +15,7 @@ export default function SignatureStatus({ status }: { status: DocStatus }) {
       ) : adoptedAt ? (
         <p className="flex items-center gap-2 text-sm font-medium text-[#7fbf7f] mb-4">
           <CheckCircle2 className="w-4 h-4" strokeWidth={2} />
-          Adopted {formatLedgerTime(adoptedAt)}: signed by all directors
+          Adopted {formatLedgerTime(adoptedAt)}: signed by all directors then in office
         </p>
       ) : (
         <p className="flex items-center gap-2 text-sm font-medium text-[#e0b050] mb-4">
@@ -29,6 +29,7 @@ export default function SignatureStatus({ status }: { status: DocStatus }) {
           {signers.map((s) => (
             <li key={s.name + s.signedAt} className="text-sm text-[#888888]">
               <span className="text-[#f5f0e8]">{s.name}</span> signed {formatLedgerTime(s.signedAt)}
+              {s.formerDirectorLeft && ` as a director (stepped down ${s.formerDirectorLeft})`}
               {!s.currentVersion && " (an earlier version of this document)"}
               {s.imported && " (from the emailed signature record)"}
             </li>

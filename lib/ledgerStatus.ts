@@ -1,11 +1,13 @@
 import { getBoardDoc, listBoardDocs, type BoardDocMeta } from "@/lib/boardDocs";
-import { currentDirectors, matchDirector } from "@/lib/directors";
+import { currentDirectors, directorAt, directorsInOfficeAt, matchDirector } from "@/lib/directors";
 import { readLedger, sha256, type LedgerRecord, type SignatureRecord, type VoteRecord } from "@/lib/ledger";
 import { getMotion, listMotions, type MotionMeta } from "@/lib/motions";
 
 export interface DocSigner {
   name: string;
   director: string | null;
+  // Set when the signer was a director at the time and has since stepped down.
+  formerDirectorLeft: string | null;
   signedAt: string;
   currentVersion: boolean;
   imported: boolean;
@@ -44,25 +46,41 @@ function latestByDirector<T extends LedgerRecord>(records: T[]): Map<string, T> 
 
 export function docStatus(meta: BoardDocMeta, sha: string, records: LedgerRecord[]): DocStatus {
   const sigs = records.filter((r): r is SignatureRecord => r.type === "signature" && r.docSlug === meta.slug);
-  const signers = sigs.map((r) => ({
-    name: r.name,
-    director: matchDirector(r.name),
-    signedAt: r.recordedAt,
-    currentVersion: r.docSha256 === sha || (r.docSha256 === null && Boolean(r.importedFrom)),
-    imported: Boolean(r.importedFrom),
-  }));
+  const signers = sigs.map((r) => {
+    const atTime = directorAt(r.name, r.recordedAt);
+    return {
+      name: r.name,
+      director: atTime?.name ?? null,
+      formerDirectorLeft: atTime?.left ?? null,
+      signedAt: r.recordedAt,
+      currentVersion: r.docSha256 === sha || (r.docSha256 === null && Boolean(r.importedFrom)),
+      imported: Boolean(r.importedFrom),
+    };
+  });
 
   const directors = currentDirectors();
   if (meta.signedBy === "individual") {
     return { meta, sha, signers, missing: [], directorCount: directors.length, adoptedAt: null };
   }
 
-  const current = latestByDirector(sigs.filter((r) => r.docSha256 === sha));
-  const missing = directors.filter((d) => !current.has(d));
-  const adoptedAt =
-    missing.length === 0
-      ? [...current.values()].map((r) => r.recordedAt).sort().at(-1) ?? null
-      : null;
+  // Adopted at the first signature after which every director in office at that
+  // moment has signed this version. A signature counts only if its signer was in
+  // office when it was made, so later changes to the board never rewrite history.
+  const signed = new Set<string>();
+  let adoptedAt: string | null = null;
+  const currentSigs = sigs
+    .filter((r) => r.docSha256 === sha)
+    .sort((a, b) => a.recordedAt.localeCompare(b.recordedAt));
+  for (const r of currentSigs) {
+    const d = directorAt(r.name, r.recordedAt);
+    if (!d) continue;
+    signed.add(d.name);
+    if (directorsInOfficeAt(r.recordedAt).every((n) => signed.has(n))) {
+      adoptedAt = r.recordedAt;
+      break;
+    }
+  }
+  const missing = adoptedAt ? [] : directors.filter((d) => !signed.has(d));
   return { meta, sha, signers, missing, directorCount: directors.length, adoptedAt };
 }
 
