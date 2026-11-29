@@ -31,8 +31,17 @@ export interface Person {
   roles: string;
 }
 
-export interface FormerDirector extends Person {
+export interface Director extends Person {
+  // When the person took office (ISO 8601).
+  since: string;
+}
+
+export interface FormerDirector extends Director {
+  // When the person left office (ISO 8601) and how to show it.
+  until: string;
   left: string;
+  served: string;
+  how: string;
 }
 
 export const boardStatus = {
@@ -83,14 +92,23 @@ export const boardStatus = {
   ] satisfies StatusItem[],
 
   board: [
-    { name: "Ricardo A. Vega Jr.", roles: "Director · Chair of the Board · President" },
-    { name: "David Flesch", roles: "Director" },
-  ] satisfies Person[],
+    { name: "Ricardo A. Vega Jr.", roles: "Director · Chair of the Board · President", since: "2024-03-20T00:00:00-05:00" },
+    { name: "David Flesch", roles: "Director", since: "2026-09-30T00:00:00-05:00" },
+  ] satisfies Director[],
 
-  // People who have left the board. Their portal links and sessions stop working,
-  // and their signatures no longer count toward adopting a document.
+  // People who have stepped down. Their record stays: what they signed while in
+  // office still counts and is shown as signed by a director at the time. Their
+  // portal links and sessions stop working, and they cannot sign anything new.
   formerDirectors: [
-    { name: "Joshua Behrenbrinker", roles: "Director · Secretary · Treasurer", left: "November 19, 2026" },
+    {
+      name: "Joshua Behrenbrinker",
+      roles: "Director · Secretary · Treasurer",
+      since: "2026-09-30T00:00:00-05:00",
+      until: "2026-11-19T11:18:00-06:00",
+      left: "November 19, 2026",
+      served: "September 30 to November 19, 2026",
+      how: "resigned by written notice, effective immediately",
+    },
   ] satisfies FormerDirector[],
 
   boardNote:

@@ -128,7 +128,7 @@ export default function BoardStatusPage() {
               <ul className="flex flex-col list-none mt-4 text-sm text-[#888888]">
                 {s.formerDirectors.map((p) => (
                   <li key={p.name}>
-                    Former: {p.name} ({p.roles}), resigned {p.left}
+                    Stepped down: {p.name} ({p.roles}), served {p.served}; {p.how}
                   </li>
                 ))}
               </ul>
