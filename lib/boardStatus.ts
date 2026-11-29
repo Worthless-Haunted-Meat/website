@@ -31,8 +31,12 @@ export interface Person {
   roles: string;
 }
 
+export interface FormerDirector extends Person {
+  left: string;
+}
+
 export const boardStatus = {
-  updated: "October 16, 2026",
+  updated: "November 29, 2026",
 
   standing: [
     {
@@ -57,10 +61,10 @@ export const boardStatus = {
     },
     {
       label: "Registered agent",
-      level: "pending",
-      value: "Changing",
+      level: "good",
+      value: "Northwest",
       detail:
-        "Northwest Registered Agent, LLC (Austin) was hired October 13. Northwest files the change with the Secretary of State; expected done by October 21, 2026.",
+        "Northwest Registered Agent, LLC, 5900 Balcones Drive, STE 100, Austin. The state record shows the change.",
     },
     {
       label: "Texas franchise tax exemption",
@@ -70,54 +74,65 @@ export const boardStatus = {
         "Form AP-204 was emailed to the Comptroller on October 14, 2026. Once the Comptroller approves it, WHM no longer files the yearly franchise tax report that caused this year's forfeiture.",
     },
     {
-      label: "Board quorum",
+      label: "Board seats",
       level: "action",
-      value: "Needs consent",
+      value: "2 of 3 filled",
       detail:
-        "The bylaws still say 7 people make a quorum on a 3-seat board, so no meeting can act yet. The October 2026 board consent fixes this once all three directors sign it.",
+        "Joshua Behrenbrinker resigned November 19, 2026. Texas requires at least three directors. The two directors in office can fill the seat; until then every written consent needs both of them, and a meeting needs both for a quorum.",
     },
   ] satisfies StatusItem[],
 
   board: [
     { name: "Ricardo A. Vega Jr.", roles: "Director · Chair of the Board · President" },
-    { name: "Joshua Behrenbrinker", roles: "Director · Secretary · Treasurer" },
     { name: "David Flesch", roles: "Director" },
   ] satisfies Person[],
 
+  // People who have left the board. Their portal links and sessions stop working,
+  // and their signatures no longer count toward adopting a document.
+  formerDirectors: [
+    { name: "Joshua Behrenbrinker", roles: "Director · Secretary · Treasurer", left: "November 19, 2026" },
+  ] satisfies FormerDirector[],
+
   boardNote:
-    "These are the officers on the 2026 Public Information Report now on file with the Comptroller. The October 2026 board consent elects the same slate.",
+    "Joshua Behrenbrinker resigned as director, Secretary and Treasurer on November 19, 2026, effective that day. Texas requires at least three directors, so the board is filling the open seat, and the offices of Secretary and Treasurer are vacant. The Comptroller's record still shows the officers on the 2026 Public Information Report until an updated report is filed.",
 
   openItems: [
     {
-      title: "Sign the mission statement and purpose amendment",
-      owner: "All three directors",
+      title: "Fill the open board seat",
+      owner: "Ricardo and David",
       detail:
-        "Adopts the mission statement, broadens Article 5 of the Certificate of Formation (keeping the original surplus-food and recovery purposes and adding technology education), and updates the bylaws to match. Sign it in the Documents tab.",
+        "The candidate signs the Consent to Serve in the Documents tab; then both directors sign a written consent electing them. The board then elects a Secretary and a Treasurer.",
+    },
+    {
+      title: "Replace the backup signer in the October 2026 consent",
+      owner: "Ricardo and David",
+      detail:
+        "Resolution 3 names Joshua Behrenbrinker as backup signer on the Credit Union of Texas account. He has resigned, so the board names a new second signer before the account opens, and Credit Union of Texas is told.",
+    },
+    {
+      title: "Reissue the mission statement and purpose amendment",
+      owner: "Ricardo",
+      detail:
+        "The posted consent names three directors, one of whom has resigned, so it cannot be adopted as written. It will be reissued for the directors in office. Please do not sign the current version.",
     },
     {
       title: "File the Certificate of Amendment (Form 424)",
       owner: "Ricardo",
-      due: "After all three sign",
+      due: "After the reissued amendment is adopted",
       detail: "File with the Texas Secretary of State ($25) and keep the file-stamped copy in the records.",
     },
     {
-      title: "Sign the October 2026 board consent",
-      owner: "All three directors",
-      detail:
-        "Elects officers, authorizes the Credit Union of Texas account with Ricardo as primary signer and Josh as backup (both sign anything over $1,000), and fixes the quorum. Sign it in the Documents tab. Until it is signed, every board decision needs all three directors in writing.",
-    },
-    {
       title: "Open the CUTX account",
-      owner: "Ricardo and Josh",
+      owner: "Ricardo",
       detail:
-        "Credit Union of Texas Non-Profit Business Checking (no monthly fee). After the consent is signed, apply online or at the Castle Hills branch in Lewisville with both signers, then report the account to the board.",
+        "Credit Union of Texas Non-Profit Business Checking (no monthly fee). Waits on the new second signer. Then report the account to the board.",
     },
     {
-      title: "Confirm the registered agent change",
+      title: "Update the officers on the state record",
       owner: "Ricardo",
-      due: "After October 21, 2026",
+      due: "After the seat and offices are filled",
       detail:
-        "Check the state record shows Northwest Registered Agent, LLC at 5900 Balcones Drive, STE 100, Austin, TX 78731.",
+        "File an amended Public Information Report with the Comptroller listing the current directors and officers, with a cover letter explaining the resignation.",
     },
   ] satisfies OpenItem[],
 
@@ -140,6 +155,16 @@ export const boardStatus = {
   ] satisfies Deadline[],
 
   timeline: [
+    {
+      date: "Nov 19, 2026",
+      title: "Joshua Behrenbrinker resigns",
+      detail: "Resigned as director, Secretary and Treasurer by email, effective immediately. Two directors remain.",
+    },
+    {
+      date: "Nov 1, 2026",
+      title: "October 2026 board consent adopted",
+      detail: "Signed by all three directors then in office. Elects officers, authorizes the credit union account and fixes the quorum.",
+    },
     {
       date: "Oct 16, 2026",
       title: "Mission and purpose amendment sent to the board",

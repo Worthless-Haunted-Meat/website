@@ -75,4 +75,16 @@ export const ledgerHistory: HistoryEntry[] = [
     title: "Mission statement and purpose amendment sent to the board",
     detail: "Written consent posted for the directors' signatures; replaces Motion 2026-01.",
   },
+  {
+    date: "2026-11-01",
+    kind: "governance",
+    title: "October 2026 board consent adopted",
+    detail: "Signed by all three directors then in office: elects officers, authorizes the credit union account, fixes the quorum.",
+  },
+  {
+    date: "2026-11-19",
+    kind: "board",
+    title: "Joshua Behrenbrinker resigns",
+    detail: "Written resignation as director, Secretary and Treasurer, effective immediately; acknowledged the same day. Two directors remain in office.",
+  },
 ];
