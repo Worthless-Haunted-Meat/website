@@ -124,6 +124,15 @@ export default function BoardStatusPage() {
                 </li>
               ))}
             </ul>
+            {s.formerDirectors.length > 0 && (
+              <ul className="flex flex-col list-none mt-4 text-sm text-[#888888]">
+                {s.formerDirectors.map((p) => (
+                  <li key={p.name}>
+                    Former: {p.name} ({p.roles}), resigned {p.left}
+                  </li>
+                ))}
+              </ul>
+            )}
             <p className="text-[#888888] text-sm leading-relaxed mt-4">{s.boardNote}</p>
           </section>
         </Reveal>

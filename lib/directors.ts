@@ -20,3 +20,12 @@ export function matchDirector(typedName: string): string | null {
   if (!last) return null;
   return currentDirectors().find((d) => surname(d) === last) ?? null;
 }
+
+// True when a portal identity belongs to someone who has left the board.
+// A current director with the same surname is never blocked.
+export function isFormerDirector(name: string | null | undefined): boolean {
+  if (!name) return false;
+  const last = surname(name);
+  if (!last || matchDirector(name)) return false;
+  return boardStatus.formerDirectors.some((p) => surname(p.name) === last);
+}
