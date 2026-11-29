@@ -2,13 +2,16 @@ import { boardStatus } from "@/lib/boardStatus";
 
 const SUFFIXES = new Set(["jr", "sr", "ii", "iii", "iv"]);
 
-function surname(name: string): string {
+// A person is matched by first initial and surname ("Josh" and "Joshua
+// Behrenbrinker" match; "Dylan Vega" and "Ricardo A. Vega Jr." do not).
+function personKey(name: string): string {
   const words = name
     .toLowerCase()
     .replace(/[^a-z\s-]/g, " ")
     .split(/\s+/)
     .filter((w) => w && !SUFFIXES.has(w));
-  return words[words.length - 1] ?? "";
+  if (words.length === 0) return "";
+  return `${words[0][0]}:${words[words.length - 1]}`;
 }
 
 export function currentDirectors(): string[] {
@@ -16,18 +19,18 @@ export function currentDirectors(): string[] {
 }
 
 export function matchDirector(typedName: string): string | null {
-  const last = surname(typedName);
-  if (!last) return null;
-  return currentDirectors().find((d) => surname(d) === last) ?? null;
+  const key = personKey(typedName);
+  if (!key) return null;
+  return currentDirectors().find((d) => personKey(d) === key) ?? null;
 }
 
 // True when a portal identity belongs to someone who has stepped down.
-// A current director with the same surname is never blocked.
+// A current director is never blocked.
 export function isFormerDirector(name: string | null | undefined): boolean {
   if (!name) return false;
-  const last = surname(name);
-  if (!last || matchDirector(name)) return false;
-  return boardStatus.formerDirectors.some((p) => surname(p.name) === last);
+  const key = personKey(name);
+  if (!key || matchDirector(name)) return false;
+  return boardStatus.formerDirectors.some((p) => personKey(p.name) === key);
 }
 
 interface Term {
@@ -37,7 +40,7 @@ interface Term {
   left: string | null;
 }
 
-// Everyone who has served, current directors first, with their terms of office.
+// Everyone who has served, with their terms of office.
 function roster(): Term[] {
   return [
     ...boardStatus.board.map((p) => ({ name: p.name, from: Date.parse(p.since), to: null, left: null })),
@@ -56,10 +59,10 @@ function inOffice(t: Term, at: number): boolean {
 
 // The director a signature belongs to, if that person was in office when it was made.
 export function directorAt(typedName: string, atIso: string): { name: string; left: string | null } | null {
-  const last = surname(typedName);
+  const key = personKey(typedName);
   const at = Date.parse(atIso);
-  if (!last || Number.isNaN(at)) return null;
-  const t = roster().find((d) => surname(d.name) === last && inOffice(d, at));
+  if (!key || Number.isNaN(at)) return null;
+  const t = roster().find((d) => personKey(d.name) === key && inOffice(d, at));
   return t ? { name: t.name, left: t.left } : null;
 }
 

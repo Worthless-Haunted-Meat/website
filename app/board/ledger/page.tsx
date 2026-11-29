@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookLock, FileSignature, Gavel, History } from "lucide-react";
+import { BookLock, FileSignature, Gavel, History, Users } from "lucide-react";
 import BoardTabs from "@/components/BoardTabs";
 import Reveal from "@/components/Reveal";
 import SignatureStatus from "@/components/SignatureStatus";
+import { boardStatus } from "@/lib/boardStatus";
 import { ledgerHistory, type HistoryKind } from "@/lib/ledgerHistory";
 import { formatLedgerDate, formatLedgerTime } from "@/lib/ledgerFormat";
 import { getLedgerView } from "@/lib/ledgerStatus";
@@ -100,6 +101,36 @@ export default async function BoardLedgerPage() {
               appear once the ledger is reachable.
             </p>
           )}
+        </Reveal>
+
+        <hr className="border-[#222222] my-16" />
+
+        <Reveal>
+          <section>
+            <SectionHeader icon={Users} eyebrow="Roster" title="Everyone Who Has Served" />
+            <ul className="flex flex-col divide-y divide-[#222222] border-y border-[#222222] list-none">
+              {[
+                ...boardStatus.board.map((p) => ({ ...p, current: true, how: null as string | null })),
+                ...boardStatus.formerDirectors.map((p) => ({ ...p, current: false, how: p.how as string | null })),
+              ]
+                .sort((a, b) => a.since.localeCompare(b.since) || a.name.localeCompare(b.name))
+                .map((p) => (
+                  <li key={p.name} className="py-4 flex flex-col gap-1">
+                    <div className="flex flex-col sm:flex-row sm:justify-between gap-1">
+                      <span className="text-[#f5f0e8] font-medium">
+                        {p.name}
+                        {p.current && <span className="ml-2 text-xs font-medium tracking-widest uppercase text-[#7fbf7f]">In office</span>}
+                      </span>
+                      <span className="text-[#888888]">{p.roles}</span>
+                    </div>
+                    <p className="text-sm text-[#888888]">
+                      Served {p.served}. {p.note}
+                      {p.how && ` Stepped down: ${p.how}.`}
+                    </p>
+                  </li>
+                ))}
+            </ul>
+          </section>
         </Reveal>
 
         <hr className="border-[#222222] my-16" />
