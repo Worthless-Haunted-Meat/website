@@ -32,15 +32,17 @@ export interface Person {
 }
 
 export interface Director extends Person {
-  // When the person took office (ISO 8601).
+  // When the person took office (ISO 8601), and the same in words.
   since: string;
+  served: string;
+  // How the person came to the board, and which offices they hold or held.
+  note: string;
 }
 
 export interface FormerDirector extends Director {
-  // When the person left office (ISO 8601) and how to show it.
+  // When the person left office (ISO 8601), the date in words, and how.
   until: string;
   left: string;
-  served: string;
   how: string;
 }
 
@@ -91,15 +93,49 @@ export const boardStatus = {
     },
   ] satisfies StatusItem[],
 
+  // Directors in office now.
   board: [
-    { name: "Ricardo A. Vega Jr.", roles: "Director · Chair of the Board · President", since: "2024-03-20T00:00:00-05:00" },
-    { name: "David Flesch", roles: "Director", since: "2026-09-30T00:00:00-05:00" },
+    {
+      name: "Ricardo A. Vega Jr.",
+      roles: "Director · Chair of the Board · President",
+      since: "2024-03-20T00:00:00-05:00",
+      served: "since March 20, 2024",
+      note: "Initial director named in the Certificate of Formation. Elected Chair of the Board and President by the October 2026 board consent.",
+    },
+    {
+      name: "David Flesch",
+      roles: "Director",
+      since: "2026-09-30T00:00:00-05:00",
+      served: "since September 30, 2026",
+      note: "Appointed by the Action of the Sole Remaining Director after signing the Consent to Serve.",
+    },
   ] satisfies Director[],
 
-  // People who have stepped down. Their record stays: what they signed while in
-  // office still counts and is shown as signed by a director at the time. Their
-  // portal links and sessions stop working, and they cannot sign anything new.
+  // Everyone who has stepped down, oldest first. The record stays: what they
+  // signed while in office still counts and is shown as signed by a director at
+  // the time. Their portal links and sessions stop working, and they cannot sign
+  // anything new.
   formerDirectors: [
+    {
+      name: "Carri A. Pluskey",
+      roles: "Director · Secretary · Treasurer",
+      since: "2024-03-20T00:00:00-05:00",
+      until: "2026-05-14T00:00:00-05:00",
+      left: "May 2026",
+      served: "March 20, 2024 to May 2026",
+      note: "Initial director named in the Certificate of Formation. Listed as Secretary and Treasurer on the 2025 Public Information Report.",
+      how: "resigned by written notice sent by certified mail on May 14, 2026, effective on receipt",
+    },
+    {
+      name: "Dylan Z. Vega",
+      roles: "Director · Chief Technology Officer",
+      since: "2024-03-20T00:00:00-05:00",
+      until: "2026-05-14T00:00:00-05:00",
+      left: "May 2026",
+      served: "March 20, 2024 to May 2026",
+      note: "Initial director named in the Certificate of Formation. Listed as Chief Technology Officer on the 2025 Public Information Report.",
+      how: "resigned by written notice sent by certified mail on May 14, 2026, effective on receipt",
+    },
     {
       name: "Joshua Behrenbrinker",
       roles: "Director · Secretary · Treasurer",
@@ -107,7 +143,8 @@ export const boardStatus = {
       until: "2026-11-19T11:18:00-06:00",
       left: "November 19, 2026",
       served: "September 30 to November 19, 2026",
-      how: "resigned by written notice, effective immediately",
+      note: "Appointed by the Action of the Sole Remaining Director after signing the Consent to Serve. Elected Secretary and Treasurer by the October 2026 board consent.",
+      how: "resigned by written notice, effective immediately; receipt acknowledged by the Chair the same day",
     },
   ] satisfies FormerDirector[],
 
@@ -122,10 +159,16 @@ export const boardStatus = {
         "The candidate signs the Consent to Serve in the Documents tab; then both directors sign a written consent electing them. The board then elects a Secretary and a Treasurer.",
     },
     {
-      title: "Replace the backup signer in the October 2026 consent",
+      title: "Sign the record of resignation",
       owner: "Ricardo and David",
       detail:
-        "Resolution 3 names Joshua Behrenbrinker as backup signer on the Credit Union of Texas account. He has resigned, so the board names a new second signer before the account opens, and Credit Union of Texas is told.",
+        "A written consent in the Documents tab records Joshua Behrenbrinker's resignation and thanks him for his service, keeps what he signed in office valid, records the vacancies, ends his backup-signer designation, and directs the records and state filings to be updated.",
+    },
+    {
+      title: "Name a new backup signer",
+      owner: "Ricardo and David",
+      detail:
+        "Resolution 3 of the October 2026 consent needs a second signer on the Credit Union of Texas account. Until one is named, payments over $1,000 need every director's written approval.",
     },
     {
       title: "Reissue the mission statement and purpose amendment",

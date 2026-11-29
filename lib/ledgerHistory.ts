@@ -13,7 +13,7 @@ export const ledgerHistory: HistoryEntry[] = [
     date: "2024-03-20",
     kind: "filing",
     title: "Certificate of Formation filed",
-    detail: "Texas Secretary of State, File No. 0805483107. Signed March 15, 2024. Three initial directors.",
+    detail: "Texas Secretary of State, File No. 0805483107. Signed March 15, 2024. Initial directors: Ricardo A. Vega Jr., Carri A. Pluskey and Dylan Z. Vega.",
   },
   {
     date: "2024-07-15",
@@ -85,6 +85,6 @@ export const ledgerHistory: HistoryEntry[] = [
     date: "2026-11-19",
     kind: "board",
     title: "Joshua Behrenbrinker resigns",
-    detail: "Written resignation as director, Secretary and Treasurer, effective immediately; acknowledged the same day. Two directors remain in office.",
+    detail: "Written resignation as director and from all offices, including Secretary and Treasurer, effective immediately, sent to the Chair at 11:18 AM Central; the Chair acknowledged receipt at 11:44 AM. He asked that the records and filings listing him be updated. Two directors remain in office.",
   },
 ];
