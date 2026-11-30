@@ -80,7 +80,9 @@ export async function signConsent(
     `Signed at (UTC): ${signedAt}`,
     `User agent: ${userAgent}`,
     ``,
-    ...(doc.meta.slug === "consent-to-serve"
+    ...(doc.meta.acknowledgment
+      ? [`The signer checked the acknowledgment box, which reads:`, ``, doc.meta.acknowledgment]
+      : doc.meta.slug === "consent-to-serve"
       ? [
           `The signer checked the acknowledgment box confirming they read the document`,
           `and the Board Member Risks & Responsibilities disclosure, and intend the`,
