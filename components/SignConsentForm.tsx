@@ -10,10 +10,12 @@ export default function SignConsentForm({
   docSlug,
   docTitle,
   defaultName,
+  acknowledgment = null,
 }: {
   docSlug: string;
   docTitle: string;
   defaultName: string;
+  acknowledgment?: string | null;
 }) {
   const [state, action, pending] = useActionState(signConsent, initialState);
   const isConsentToServe = docSlug === "consent-to-serve";
@@ -106,7 +108,9 @@ export default function SignConsentForm({
             required
             className="mt-1 h-4 w-4 accent-[#c0392b]"
           />
-          {isConsentToServe ? (
+          {acknowledgment ? (
+            <span className="text-sm text-[#888888] leading-relaxed">{acknowledgment}</span>
+          ) : isConsentToServe ? (
             <span className="text-sm text-[#888888] leading-relaxed">
               I have read the <em>{docTitle}</em> above and the{" "}
               <em>Board Member Risks &amp; Responsibilities</em> disclosure. I

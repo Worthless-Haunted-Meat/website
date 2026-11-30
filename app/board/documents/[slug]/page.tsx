@@ -73,6 +73,7 @@ export default async function BoardDocumentPage({
             docSlug={doc.meta.slug}
             docTitle={doc.meta.title}
             defaultName={inviteName ?? ""}
+            acknowledgment={doc.meta.acknowledgment}
           />
         )}
       </div>

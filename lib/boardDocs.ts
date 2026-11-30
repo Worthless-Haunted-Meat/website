@@ -13,6 +13,8 @@ export interface BoardDocMeta {
   description: string;
   signable: boolean;
   signedBy: "all-directors" | "individual";
+  // What the signer affirms by ticking the box; replaces the default wording.
+  acknowledgment: string | null;
 }
 
 export function listBoardDocs(): BoardDocMeta[] {
@@ -29,6 +31,7 @@ export function listBoardDocs(): BoardDocMeta[] {
         description: (data.description as string) ?? "",
         signable: Boolean(data.signable),
         signedBy: data.signedBy === "individual" ? "individual" : "all-directors",
+        acknowledgment: typeof data.acknowledgment === "string" ? data.acknowledgment : null,
       };
     })
     .sort((a, b) => a.order - b.order);
