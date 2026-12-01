@@ -2,7 +2,7 @@
 title: Conflict of Interest Policy
 slug: conflict-of-interest-policy
 order: 4
-description: Standard 501(c)(3) conflict of interest policy for adoption at the first board meeting.
+description: Standard 501(c)(3) conflict of interest policy. Adopted when every director in office votes Aye on Motion 2026-02 in the Vote tab, or at the next board meeting.
 ---
 
 # Conflict of Interest Policy
