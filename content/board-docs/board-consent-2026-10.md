@@ -1,8 +1,8 @@
 ---
 title: "Unanimous Written Consent: Officers, Credit Union Account, Signers & Quorum"
 slug: board-consent-2026-10
-order: 0
-description: Elects officers, authorizes a Credit Union of Texas account with Ricardo as primary signer and Josh as backup signer (both sign over $1,000), fixes the quorum, and sets an emergency succession plan. All three directors sign electronically below.
+order: 3
+description: Elects officers, authorizes a Credit Union of Texas account with Ricardo as primary signer and Josh as backup signer (both sign over $1,000), fixes the quorum, and sets an emergency succession plan. The backup-signer designation ended when Josh stepped down on November 19, 2026.
 signable: true
 ---
 

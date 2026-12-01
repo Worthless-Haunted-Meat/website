@@ -1,34 +1,38 @@
 ---
-title: First Board Meeting — Agenda & Resolutions
+title: Next Board Meeting — Agenda & Resolutions
 slug: first-meeting-agenda
-order: 3
-description: Agenda and proposed resolutions for the first meeting of the reconstituted board.
+order: 5
+description: Agenda and proposed resolutions for the next meeting of the board, for what written consents have not already settled.
 ---
 
-# First Meeting of the Reconstituted Board of Directors
+# Next Meeting of the Board of Directors
 
-**Worthless Haunted Meat** — Agenda & Proposed Resolutions
+**Worthless Haunted Meat**: Agenda & Proposed Resolutions
 
-*Meeting may be held by video conference. Minutes to be taken by the Secretary and filed in the minute book.*
+*The meeting may be held by video conference. The Secretary takes the minutes and files them in the minute book.*
 
-This meeting follows the two October 2026 written consents. Officers, the credit union account, the quorum fix, the mission statement, the Article 5 amendment and the conforming bylaw amendments are all adopted by those consents, not at this meeting. Until both consents are signed by all three directors, the bylaws' quorum of 7 cannot be met and this meeting cannot act.
+Much of the board's business is done by unanimous written consent in this portal. This meeting covers whatever is still open when it is held. Under the October 2026 board consent, a quorum is a majority of the directors in office.
 
 ## Agenda
 
-1. Call to order; confirm quorum (a majority of the directors in office, under the October 2026 consent)
-2. Confirm that both October 2026 written consents are signed and filed in the minute book
-3. Report on the Certificate of Amendment (Form 424) filing and the Credit Union of Texas account
-4. Conflict of Interest Policy, if Motion 2026-02 was not adopted by all three directors in the portal
-5. Compliance review and assignments
-6. Bylaws review: items to fix in a future amendment (see below)
-7. Program direction discussion
-8. Adjournment
+1. Call to order; confirm a quorum
+2. Board seat and officers: confirm the open seat is filled and a Secretary and a Treasurer are elected, or act on them
+3. Mission statement and purpose amendment: adopt the reissued version if it has not been adopted by written consent; then report on the Certificate of Amendment (Form 424)
+4. Conflict of Interest Policy, if Motion 2026-02 has not been adopted in the portal
+5. Credit Union of Texas: name a backup signer and report on opening the account
+6. Insurance: general liability and directors' and officers' coverage before any program serves the public
+7. Compliance calendar and assignments
+8. Bylaws review: items to fix in a future amendment (see below)
+9. Program direction
+10. Adjournment
 
 ## Proposed Resolutions
 
 **1. Conflict of Interest Policy.** RESOLVED, that the Board adopts the Conflict of Interest Policy in the board portal, and that each director and officer shall sign the annual statement it requires.
 
-**2. Compliance.** RESOLVED, that the Board confirms the status of the Corporation's IRS Form 990-N and Texas franchise tax filings for the most recent year, and assigns responsibility for annual filings (due May 15 each year) to the Treasurer.
+**2. Compliance.** RESOLVED, that the Treasurer is responsible for the Corporation's IRS Form 990-N and its Texas reports, due May 15 each year, and shall confirm each filing to the Board when it is made.
+
+**3. Insurance.** RESOLVED, that the President shall obtain quotes for general liability and directors' and officers' insurance and present them to the Board before any program of the Corporation serves the public.
 
 ## Bylaws Review
 

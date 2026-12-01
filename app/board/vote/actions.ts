@@ -6,6 +6,7 @@ import { Resend } from "resend";
 import { getBoardSession } from "@/lib/boardSession";
 import { appendRecord, ledgerConfigured, sha256 } from "@/lib/ledger";
 import { getMotion } from "@/lib/motions";
+import { signerError } from "@/lib/signerCheck";
 
 interface VoteState {
   success: boolean;
@@ -50,6 +51,10 @@ export async function castVote(
   }
   if (motion.meta.status !== "open") {
     return { success: false, error: "Voting on this motion has closed." };
+  }
+  const identityError = signerError(session, name, true);
+  if (identityError) {
+    return { success: false, error: identityError };
   }
 
   if (!ledgerConfigured()) {

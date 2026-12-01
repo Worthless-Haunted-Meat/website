@@ -42,9 +42,10 @@ export default async function BoardVotePage() {
         </p>
         <p className="text-[#888888] text-sm leading-relaxed border-l-2 border-[#e74c3c] pl-4 mb-12 -mt-6">
           The bylaws let the board act outside a meeting only with the written
-          consent of every director. A motion here is adopted when all three
-          directors vote Aye, and each Aye is that director&apos;s signature on it.
-          A motion without three Ayes goes to the next board meeting.
+          consent of every director. A motion here is adopted when every director
+          in office votes Aye, and each Aye is that director&apos;s signature on it.
+          Only directors in office can vote. A motion without every director&apos;s
+          Aye goes to the next board meeting.
         </p>
 
         {open.length === 0 && (

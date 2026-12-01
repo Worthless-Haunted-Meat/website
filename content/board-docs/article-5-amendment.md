@@ -1,7 +1,7 @@
 ---
 title: "Reference: Article 5 Amendment (Purpose Clause)"
 slug: article-5-amendment
-order: 5
+order: 7
 description: Current Certificate of Formation purpose language and the proposed broadened restatement.
 ---
 

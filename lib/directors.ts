@@ -14,6 +14,21 @@ function personKey(name: string): string {
   return `${words[0][0]}:${words[words.length - 1]}`;
 }
 
+// True when two names belong to the same person (first initial and surname).
+export function samePerson(a: string | null | undefined, b: string | null | undefined): boolean {
+  if (!a || !b) return false;
+  const ka = personKey(a);
+  return ka !== "" && ka === personKey(b);
+}
+
+// The former director a name belongs to, if any (never a current director).
+export function formerDirector(name: string): { name: string; left: string } | null {
+  if (!isFormerDirector(name)) return null;
+  const key = personKey(name);
+  const p = boardStatus.formerDirectors.find((d) => personKey(d.name) === key);
+  return p ? { name: p.name, left: p.left } : null;
+}
+
 export function currentDirectors(): string[] {
   return boardStatus.board.map((p) => p.name);
 }

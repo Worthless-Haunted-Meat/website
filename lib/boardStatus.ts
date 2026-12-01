@@ -47,7 +47,7 @@ export interface FormerDirector extends Director {
 }
 
 export const boardStatus = {
-  updated: "November 29, 2026",
+  updated: "November 30, 2026",
 
   standing: [
     {
@@ -89,7 +89,7 @@ export const boardStatus = {
       level: "action",
       value: "2 of 3 filled",
       detail:
-        "Joshua Behrenbrinker resigned November 19, 2026. Texas requires at least three directors. The two directors in office can fill the seat; until then every written consent needs both of them, and a meeting needs both for a quorum.",
+        "Joshua Behrenbrinker resigned November 19, 2026. Texas requires at least three directors. A candidate has agreed to take the open seat and serve as Secretary and Treasurer. Until the seat is filled, every written consent needs both directors in office, and a meeting needs both for a quorum.",
     },
   ] satisfies StatusItem[],
 
@@ -149,20 +149,26 @@ export const boardStatus = {
   ] satisfies FormerDirector[],
 
   boardNote:
-    "Joshua Behrenbrinker resigned as director, Secretary and Treasurer on November 19, 2026, effective that day. Texas requires at least three directors, so the board is filling the open seat, and the offices of Secretary and Treasurer are vacant. The Comptroller's record still shows the officers on the 2026 Public Information Report until an updated report is filed.",
+    "Joshua Behrenbrinker resigned as director, Secretary and Treasurer on November 19, 2026, effective that day. Texas requires at least three directors, so the board is filling the open seat, and the offices of Secretary and Treasurer are vacant until the board elects them. The Comptroller's record still shows the officers on the 2026 Public Information Report until an updated report is filed.",
 
   openItems: [
     {
-      title: "Fill the open board seat",
-      owner: "Ricardo and David",
+      title: "Sign the record of resignation",
+      owner: "David",
       detail:
-        "The candidate signs the Consent to Serve in the Documents tab; then both directors sign a written consent electing them. The board then elects a Secretary and a Treasurer.",
+        "A written consent in the Documents tab records Joshua Behrenbrinker's resignation and thanks him for his service, keeps what he signed in office valid, records the vacancies, ends his backup-signer designation, and directs the records and state filings to be updated. Ricardo signed it November 29, 2026.",
     },
     {
-      title: "Sign the record of resignation",
+      title: "Fill the open seat and elect a Secretary and a Treasurer",
       owner: "Ricardo and David",
       detail:
-        "A written consent in the Documents tab records Joshua Behrenbrinker's resignation and thanks him for his service, keeps what he signed in office valid, records the vacancies, ends his backup-signer designation, and directs the records and state filings to be updated.",
+        "The candidate signs the Consent to Serve as Director and the Consent to Serve as Treasurer in the Documents tab. Then both directors sign one written consent that seats the new director and elects the officers.",
+    },
+    {
+      title: "Adopt the Conflict of Interest Policy",
+      owner: "All directors",
+      detail:
+        "Motion 2026-02 on the Vote tab. It is adopted when every director in office votes Aye.",
     },
     {
       title: "Name a new backup signer",
@@ -174,7 +180,7 @@ export const boardStatus = {
       title: "Reissue the mission statement and purpose amendment",
       owner: "Ricardo",
       detail:
-        "The posted consent names three directors, one of whom has resigned, so it cannot be adopted as written. It will be reissued for the directors in office. Please do not sign the current version.",
+        "Withdrawn November 30, 2026: it required three directors, and one stepped down before the third signature. It will be reissued after the open seat is filled, so the full board signs it once.",
     },
     {
       title: "File the Certificate of Amendment (Form 424)",
@@ -216,6 +222,11 @@ export const boardStatus = {
   ] satisfies Deadline[],
 
   timeline: [
+    {
+      date: "Nov 30, 2026",
+      title: "Mission amendment withdrawn",
+      detail: "It required three directors and one stepped down. It will be reissued once the open seat is filled.",
+    },
     {
       date: "Nov 19, 2026",
       title: "Joshua Behrenbrinker resigns",

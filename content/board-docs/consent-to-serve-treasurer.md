@@ -1,7 +1,7 @@
 ---
 title: Consent to Serve as Treasurer
 slug: consent-to-serve-treasurer
-order: 1
+order: 2
 description: The document you sign to accept election as Treasurer, the Corporation's chief financial officer. Signable electronically below; the office begins when the Board elects you.
 signable: true
 signedBy: individual

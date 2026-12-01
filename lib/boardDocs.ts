@@ -15,6 +15,9 @@ export interface BoardDocMeta {
   signedBy: "all-directors" | "individual";
   // What the signer affirms by ticking the box; replaces the default wording.
   acknowledgment: string | null;
+  // Set when the board withdrew the document: why, in one sentence. It stays
+  // listed with its signatures, and cannot be signed or adopted.
+  withdrawn: string | null;
 }
 
 export function listBoardDocs(): BoardDocMeta[] {
@@ -32,6 +35,7 @@ export function listBoardDocs(): BoardDocMeta[] {
         signable: Boolean(data.signable),
         signedBy: data.signedBy === "individual" ? "individual" : "all-directors",
         acknowledgment: typeof data.acknowledgment === "string" ? data.acknowledgment : null,
+        withdrawn: typeof data.withdrawn === "string" ? data.withdrawn : null,
       };
     })
     .sort((a, b) => a.order - b.order);

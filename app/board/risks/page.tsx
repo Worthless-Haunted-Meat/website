@@ -117,11 +117,11 @@ export default function BoardRisksPage() {
                 served on the board.
               </p>
               <p>
-                <strong className="text-[#f5f0e8]">Texas Charitable Immunity and Liability Act.</strong>{" "}
-                Texas has strong volunteer-protection laws that shield
-                nonprofit board members from personal liability for good-faith
-                decisions made in service of the mission. If you show up and
-                act honestly, the law is on your side.
+                <strong className="text-[#f5f0e8]">Volunteer protection laws.</strong>{" "}
+                The Texas Charitable Immunity and Liability Act and the federal
+                Volunteer Protection Act protect unpaid directors and officers
+                from most lawsuits over things done in good faith within their
+                duties. That protection has limits, listed below.
               </p>
               <p>
                 <strong className="text-[#f5f0e8]">Ordinary mistakes are not personal exposure.</strong>{" "}
@@ -163,8 +163,10 @@ export default function BoardRisksPage() {
               <li>
                 <strong className="text-[#f5f0e8]">Unpaid payroll taxes.</strong>{" "}
                 If there are employees and payroll taxes go unpaid, the IRS
-                has the authority to pursue board members personally under the
-                Trust Fund Recovery Penalty. As of today,{" "}
+                can hold the people responsible for paying them personally
+                liable under the Trust Fund Recovery Penalty. An unpaid director
+                with no part in the finances is generally exempt; a Treasurer, or
+                anyone who signs or approves payments, may not be. As of today,{" "}
                 <em className="text-[#f5f0e8] not-italic">WHM has zero employees and zero payroll</em>{" "}
                 — so this exposure does not currently exist.
               </li>
@@ -173,6 +175,14 @@ export default function BoardRisksPage() {
                 Volunteer immunity does not protect intentional wrongdoing or
                 reckless disregard for the organization&apos;s obligations. If you
                 are acting in good faith, this does not apply.
+              </li>
+              <li>
+                <strong className="text-[#f5f0e8]">Missed state reports.</strong>{" "}
+                While a corporation&apos;s right to do business in Texas is
+                forfeited for a missed report, Texas can hold its directors and
+                officers personally liable for debts it takes on in that time.
+                WHM&apos;s right was forfeited in 2026 and restored in October 2026.
+                This is why the May 15 filings on the Status tab matter.
               </li>
               <li>
                 <strong className="text-[#f5f0e8]">Excise taxes on self-dealing.</strong>{" "}
@@ -209,14 +219,16 @@ export default function BoardRisksPage() {
               <li>— Zero pending or threatened litigation</li>
               <li>— No personal guarantees on any contract</li>
               <li>— Tax-exempt status current with the IRS</li>
+              <li>— No liability or D&amp;O insurance yet, and no money behind the
+                bylaws&apos; promise to cover a director&apos;s legal costs</li>
               <li>— Texas right to do business restored October 2026; current filing status is on the{" "}
                 <Link href="/board/status" className="text-[#f5f0e8] underline">Status</Link> tab</li>
             </ul>
             <p className="text-[#888888] leading-relaxed mt-6">
-              This will change as the organization grows. When we take on
-              revenue, employees, or contracts, we&apos;ll update this page and put
-              Directors and Officers (D&amp;O) insurance in place to add another
-              layer of protection over the board.
+              This will change as the organization grows. Before any program
+              serves the public, or when we take on revenue, employees, or
+              contracts, the board will put liability and Directors and Officers
+              (D&amp;O) insurance in place and update this page.
             </p>
           </section>
         </Reveal>

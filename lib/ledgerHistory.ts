@@ -87,4 +87,10 @@ export const ledgerHistory: HistoryEntry[] = [
     title: "Joshua Behrenbrinker resigns",
     detail: "Written resignation as director and from all offices, including Secretary and Treasurer, effective immediately, sent to the Chair at 11:18 AM Central; the Chair acknowledged receipt at 11:44 AM. He asked that the records and filings listing him be updated. Two directors remain in office.",
   },
+  {
+    date: "2026-11-30",
+    kind: "governance",
+    title: "Mission statement and purpose amendment withdrawn",
+    detail: "The written consent required all three directors, and one stepped down before the third signature. It will be reissued for the directors in office. The two signatures already made stay on the record.",
+  },
 ];
