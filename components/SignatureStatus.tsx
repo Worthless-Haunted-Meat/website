@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock } from "lucide-react";
+import { CheckCircle2, Clock, XCircle } from "lucide-react";
 import type { DocStatus } from "@/lib/ledgerStatus";
 import { formatLedgerTime } from "@/lib/ledgerFormat";
 
@@ -8,9 +8,14 @@ export default function SignatureStatus({ status }: { status: DocStatus }) {
 
   return (
     <div className="border border-[#222222] rounded-md p-6">
-      {individual ? (
+      {meta.withdrawn ? (
+        <p className="flex items-start gap-2 text-sm font-medium text-[#888888] mb-4">
+          <XCircle className="w-4 h-4 mt-0.5 shrink-0" strokeWidth={2} />
+          Withdrawn: {meta.withdrawn}
+        </p>
+      ) : individual ? (
         <p className="text-xs font-medium tracking-widest uppercase text-[#888888] mb-4">
-          Signed by each director individually
+          Signed individually by each person who accepts
         </p>
       ) : adoptedAt ? (
         <p className="flex items-center gap-2 text-sm font-medium text-[#7fbf7f] mb-4">
@@ -29,7 +34,8 @@ export default function SignatureStatus({ status }: { status: DocStatus }) {
           {signers.map((s) => (
             <li key={s.name + s.signedAt} className="text-sm text-[#888888]">
               <span className="text-[#f5f0e8]">{s.name}</span> signed {formatLedgerTime(s.signedAt)}
-              {s.formerDirectorLeft && ` as a director (stepped down ${s.formerDirectorLeft})`}
+              {s.director && " as a director"}
+              {s.formerDirectorLeft && ` (stepped down from the board ${s.formerDirectorLeft})`}
               {!s.currentVersion && " (an earlier version of this document)"}
               {s.imported && " (from the emailed signature record)"}
             </li>
@@ -37,7 +43,7 @@ export default function SignatureStatus({ status }: { status: DocStatus }) {
         </ul>
       )}
 
-      {!individual && !adoptedAt && missing.length > 0 && (
+      {!individual && !meta.withdrawn && !adoptedAt && missing.length > 0 && (
         <p className="text-sm text-[#888888] mt-3">Not yet signed: {missing.join(", ")}</p>
       )}
     </div>

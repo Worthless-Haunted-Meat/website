@@ -6,6 +6,7 @@ import { Resend } from "resend";
 import { getBoardDoc } from "@/lib/boardDocs";
 import { getBoardSession } from "@/lib/boardSession";
 import { appendRecord, ledgerConfigured, sha256 } from "@/lib/ledger";
+import { signerError } from "@/lib/signerCheck";
 
 interface SignState {
   success: boolean;
@@ -40,6 +41,13 @@ export async function signConsent(
   const doc = await getBoardDoc(docSlug);
   if (!doc || !doc.meta.signable) {
     return { success: false, error: "This document cannot be signed online." };
+  }
+  if (doc.meta.withdrawn) {
+    return { success: false, error: "This document has been withdrawn and can no longer be signed." };
+  }
+  const identityError = signerError(session, name, doc.meta.signedBy !== "individual");
+  if (identityError) {
+    return { success: false, error: identityError };
   }
 
   if (!ledgerConfigured()) {

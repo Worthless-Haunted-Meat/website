@@ -1,9 +1,10 @@
 ---
 title: "Unanimous Written Consent: Mission Statement & Purpose Amendment"
 slug: board-consent-2026-10-mission-purpose
-order: 1
-description: Adopts the mission statement, amends Article 5 (Purpose) of the Certificate of Formation, amends the Bylaws (purpose, precedence, audit threshold), and authorizes filing Form 424 with the Texas Secretary of State. All three directors sign electronically below.
+order: 6
+description: Adopts the mission statement, amends Article 5 (Purpose) of the Certificate of Formation, amends the Bylaws (purpose, precedence, audit threshold), and authorizes filing Form 424 with the Texas Secretary of State.
 signable: true
+withdrawn: "It required all three directors, and one stepped down on November 19, 2026 before the third signature. It will be reissued for the directors in office. The signatures already made stay on the record."
 ---
 
 # Unanimous Written Consent of the Board of Directors

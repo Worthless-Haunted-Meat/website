@@ -1,12 +1,12 @@
 import { getBoardDoc, listBoardDocs, type BoardDocMeta } from "@/lib/boardDocs";
-import { currentDirectors, directorAt, directorsInOfficeAt, matchDirector } from "@/lib/directors";
+import { currentDirectors, directorAt, directorsInOfficeAt, formerDirector, matchDirector } from "@/lib/directors";
 import { readLedger, sha256, type LedgerRecord, type SignatureRecord, type VoteRecord } from "@/lib/ledger";
 import { getMotion, listMotions, type MotionMeta } from "@/lib/motions";
 
 export interface DocSigner {
   name: string;
   director: string | null;
-  // Set when the signer was a director at the time and has since stepped down.
+  // Set when the signer has since stepped down from the board.
   formerDirectorLeft: string | null;
   signedAt: string;
   currentVersion: boolean;
@@ -51,7 +51,7 @@ export function docStatus(meta: BoardDocMeta, sha: string, records: LedgerRecord
     return {
       name: r.name,
       director: atTime?.name ?? null,
-      formerDirectorLeft: atTime?.left ?? null,
+      formerDirectorLeft: formerDirector(r.name)?.left ?? null,
       signedAt: r.recordedAt,
       currentVersion: r.docSha256 === sha || (r.docSha256 === null && Boolean(r.importedFrom)),
       imported: Boolean(r.importedFrom),
@@ -59,7 +59,7 @@ export function docStatus(meta: BoardDocMeta, sha: string, records: LedgerRecord
   });
 
   const directors = currentDirectors();
-  if (meta.signedBy === "individual") {
+  if (meta.signedBy === "individual" || meta.withdrawn) {
     return { meta, sha, signers, missing: [], directorCount: directors.length, adoptedAt: null };
   }
 

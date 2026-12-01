@@ -68,7 +68,7 @@ export default async function BoardDocumentPage({
           </div>
         )}
 
-        {doc.meta.signable && (
+        {doc.meta.signable && !doc.meta.withdrawn && (
           <SignConsentForm
             docSlug={doc.meta.slug}
             docTitle={doc.meta.title}
