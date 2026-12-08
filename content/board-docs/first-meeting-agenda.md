@@ -19,7 +19,7 @@ Much of the board's business is done by unanimous written consent in this portal
 2. Board seat and officers: confirm the open seat is filled and a Secretary and a Treasurer are elected, or act on them
 3. Mission statement and purpose amendment: adopt the reissued version if it has not been adopted by written consent; then report on the Certificate of Amendment (Form 424)
 4. Conflict of Interest Policy, if Motion 2026-02 has not been adopted in the portal
-5. Credit Union of Texas: name a backup signer and report on opening the account
+5. Credit Union of Texas: confirm one signer (the President) and report on opening the account
 6. Insurance: general liability and directors' and officers' coverage before any program serves the public
 7. Compliance calendar and assignments
 8. Bylaws review: items to fix in a future amendment (see below)
