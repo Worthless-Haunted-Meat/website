@@ -47,7 +47,7 @@ export interface FormerDirector extends Director {
 }
 
 export const boardStatus = {
-  updated: "November 30, 2026",
+  updated: "December 7, 2026",
 
   standing: [
     {
@@ -171,10 +171,10 @@ export const boardStatus = {
         "Motion 2026-02 on the Vote tab. It is adopted when every director in office votes Aye.",
     },
     {
-      title: "Name a new backup signer",
-      owner: "Ricardo and David",
+      title: "Keep one signer on the account",
+      owner: "All directors",
       detail:
-        "Resolution 3 of the October 2026 consent needs a second signer on the Credit Union of Texas account. Until one is named, payments over $1,000 need every director's written approval.",
+        "Instead of naming a backup signer, the board plans to keep one signer, the President. The consent electing the new officers is to say so and to require one other director's written approval of any payment over $1,000. Until then, those payments need every director's written approval.",
     },
     {
       title: "Reissue the mission statement and purpose amendment",
@@ -192,7 +192,7 @@ export const boardStatus = {
       title: "Open the CUTX account",
       owner: "Ricardo",
       detail:
-        "Credit Union of Texas Non-Profit Business Checking (no monthly fee). Waits on the new second signer. Then report the account to the board.",
+        "Credit Union of Texas Non-Profit Business Checking (no monthly fee). Opens with the President as the only signer once the record of resignation is adopted. Then report the account to the board.",
     },
     {
       title: "Update the officers on the state record",

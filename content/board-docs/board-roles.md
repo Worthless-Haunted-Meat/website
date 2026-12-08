@@ -7,7 +7,7 @@ description: Who holds each seat and office, what each role must do, and the rul
 
 # Board Roles & Responsibilities
 
-**Worthless Haunted Meat**: summary as of November 30, 2026
+**Worthless Haunted Meat**: summary as of December 7, 2026
 
 This page summarizes the Bylaws and the board's written consents in one place. Where this page and those documents differ, the documents control. "October consent" means the *Unanimous Written Consent: Officers, Credit Union Account, Signers & Quorum*, adopted November 1, 2026. "Record of resignation" means the *Unanimous Written Consent: Record of Resignation and Authorized Signers*, which takes effect when both directors in office have signed it; until then, its rules below are marked *pending*.
 
@@ -19,7 +19,7 @@ This page summarizes the Bylaws and the board's written consents in one place. W
 - **Secretary:** vacant since November 19, 2026; the same candidate has accepted.
 - **Treasurer (Chief Financial Officer):** vacant since November 19, 2026; the same candidate has accepted.
 - **Primary signer, Credit Union of Texas:** Ricardo A. Vega Jr. (October consent, Resolution 3)
-- **Backup signer, Credit Union of Texas:** vacant since November 19, 2026. (October consent, Resolution 3; record of resignation, Resolution 5)
+- **Backup signer, Credit Union of Texas:** none. The board plans to keep one signer, the President, and the consent electing the new officers is to make that formal. Until then the seat is vacant. (October consent, Resolution 3; record of resignation, Resolution 5, *pending*)
 - **Emergency successor (acting Chair and President):** David Flesch. (October consent, Resolution 7)
 
 The Bylaws let one person hold several offices, except that neither the Secretary nor the Treasurer may also be the Chair of the Board or the President.
@@ -64,9 +64,9 @@ The Bylaws let one person hold several offices, except that neither the Secretar
 
 ## David Flesch: Director
 
-- Holds no office and is not a signer on the account. Every director's duties above apply.
+- Holds no office and is not a signer on the account. He has said he does not want to be a signer, and the board is not asking him to be one. Every director's duties above apply.
 - **Emergency successor.** If the office of President becomes vacant, or the President cannot act and the other two directors say so in writing, David serves as acting Chair of the Board and acting President until the board elects a successor. While acting, he is an authorized signer in place of the President, once the Secretary delivers the October consent and the directors' written statement to the credit union. He should be one of the two directors who can open the shared password vault. (October consent, Resolution 7)
-- **Spending approval.** While the backup signer seat is empty, any payment over $1,000 needs his prior written approval, as it needs every director's. *(Pending: record of resignation, Resolution 5)*
+- **Spending approval.** Until the new officers are elected, any payment over $1,000 needs his prior written approval, as it needs every director's. *(Pending: record of resignation, Resolution 5)* The consent electing the new officers is to replace this with the approval of any one director other than the person paying, so his approval will no longer be required.
 
 ## How the Board Works
 
@@ -74,6 +74,6 @@ The Bylaws let one person hold several offices, except that neither the Secretar
 - **Meetings:** a quorum is a majority of the directors in office. (October consent, Resolution 5)
 - **Filling a board seat:** the directors in office elect a new director to the open seat. Texas requires at least three directors. (Bylaws; Texas Business Organizations Code)
 - **Officers:** elected by the board; any officer may be removed by the board with or without cause; an officer resigns by written notice to the Chair, the President or the Secretary, effective on receipt unless the notice says otherwise. (Bylaws)
-- **Spending:** either signer may approve a payment of $1,000 or less. A payment over $1,000, or related payments that together exceed $1,000, need the approval of both signers. (October consent, Resolution 3) While the backup signer seat is empty, such a payment needs the prior written approval of every director in office; email counts. *(Pending: record of resignation, Resolution 5)*
+- **Spending:** either signer may approve a payment of $1,000 or less. A payment over $1,000, or related payments that together exceed $1,000, need the approval of both signers. (October consent, Resolution 3) While the backup signer seat is empty, such a payment needs the prior written approval of every director in office; email counts. *(Pending: record of resignation, Resolution 5)* The consent electing the new officers is to make the President the only signer and require, for such a payment, the prior written approval of one director other than the person paying.
 - **Contracts and debt:** no officer may sign a contract or take on debt for the Corporation without the board's authorization. (Bylaws)
 - **Deadlines:** the IRS 990-N and the Texas reports are due every May 15.
